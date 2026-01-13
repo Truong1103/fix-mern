@@ -1,0 +1,275 @@
+/* Profile.css - Background Effects */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-10px) translateX(5px); }
+  50% { transform: translateY(0) translateX(10px); }
+  75% { transform: translateY(10px) translateX(5px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes moveGradient {
+  0% { background-position: 0% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 100% 0%; }
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.body-profile {
+  width: 86vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #fff1f1, #ffe3e3);
+  perspective: 1000px;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+/* Tech grid pattern */
+.body-profile::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(255, 20, 60, 0.03) 25%, rgba(255, 20, 60, 0.03) 26%, transparent 27%, transparent 74%, rgba(255, 20, 60, 0.03) 75%, rgba(255, 20, 60, 0.03) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(255, 20, 60, 0.03) 25%, rgba(255, 20, 60, 0.03) 26%, transparent 27%, transparent 74%, rgba(255, 20, 60, 0.03) 75%, rgba(255, 20, 60, 0.03) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  z-index: 0;
+}
+
+/* Create moving background particles */
+.body-profile::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background-image: 
+    radial-gradient(circle at 30% 40%, rgba(255, 45, 85, 0.07) 0%, transparent 10%),
+    radial-gradient(circle at 70% 60%, rgba(255, 80, 100, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(255, 0, 60, 0.04) 0%, transparent 30%),
+    radial-gradient(circle at 80% 20%, rgba(255, 100, 120, 0.03) 0%, transparent 15%);
+  z-index: 0;
+  animation: moveGradient 20s infinite alternate linear;
+}
+
+.video-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.7);
+}
+
+/* Container chính */
+.form-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 30px;
+  background-color: white; /* Solid white background */
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 10; /* Ensure form is above backgrounds */
+}
+
+/* Tiêu đề form */
+.form-title {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 50px;
+  background: linear-gradient(90deg, #FF5733, #FF8D1A, #FFC300, #4CAF50, #007BFF, #8A2BE2); /* Red, orange, yellow, green, blue, purple */
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  text-align: center;
+  animation: gradientAnimation 1s linear infinite;
+  transition: transform 0.3s ease;
+}
+.form-title:hover {
+  transform: scale(1.05);
+}
+
+/* Form Group - Inputs với biểu tượng */
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+  font-size:18px;
+}
+
+.input-icon {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-icon svg {
+  margin-right: 10px;
+  color: #999;
+}
+.no-change {
+  cursor: not-allowed;
+  opacity: 0.6; /* Giảm độ trong suốt để báo hiệu không hoạt động */
+}
+.input-icon input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+  background-color: transparent;
+}
+
+.input-icon input::placeholder {
+  color: #bbb;
+}
+
+/* Hiệu ứng khi input được focus */
+.input-icon:hover {
+  border-color: #007bff;
+}
+
+.input-icon input:focus {
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+}
+
+/* Phone Input Section */
+.phone-input {
+  display: flex;
+  gap: 5px;
+}
+
+.phone-input select {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+
+/* Styling cho nút "Update" */
+.submit-button {
+  width: 60%; /* Reduce the width */
+  padding: 10px; /* Adjust padding to make the button smaller */
+  background-color: #00b894; /* Use solid color instead of transparent */
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px; /* Reduce font size */
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  margin: 15px auto 0; /* Center the button and add top margin */
+  display: block; /* Ensure it's a block element */
+  text-align: center;
+  position: relative;
+  z-index: 20; /* Ensure button is above backgrounds and form */
+  overflow: visible;
+}
+
+.submit-button:hover {
+  background-color: #00a884; /* Use solid color for hover state */
+  transform: scale(1.05);
+}
+
+/* Nút "Back to Home" */
+.back-button {
+  width: 60%; 
+  padding: 10px; 
+  background-color: #e17055; /* Use solid color */
+  border: none;
+  border-radius: 10px;
+  color: #2d3436;
+  font-size: 16px; 
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px auto;
+  display: flex; /* Flexbox for horizontal alignment */
+  justify-content: center;
+  align-items: center;
+  gap: 5px; /* Space between the hands and text */
+  text-align: center;
+  position: relative;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  z-index: 20; /* Ensure button is above backgrounds and form */
+  overflow: visible;
+}
+
+.hand {
+  font-size: 20px;
+  display: inline-block;
+  transition: transform 0.3s ease; /* Smooth transition for hand movement */
+}
+
+.left-hand {
+  transform: translateX(-20px); /* Move left hand slightly to the left */
+}
+
+.right-hand {
+  transform: translateX(20px); /* Move right hand slightly to the right */
+}
+
+.back-button:hover .left-hand {
+  transform: translateX(0); /* Move left hand towards the text on hover */
+}
+
+.back-button:hover .right-hand {
+  transform: translateX(0); /* Move right hand towards the text on hover */
+}
+
+.back-button:hover {
+  background-color: #e16845; /* Solid darker color on hover */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); /* Add shadow for depth */
+  transform: scale(1.05); /* Slight scaling effect on hover */
+}
+
+
+/* Toggle password visibility */
+.toggle-password {
+  margin-left: auto;
+  cursor: pointer;
+  color: #007bff;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+  color: #0056b3;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .form-row {
+      flex-direction: column;
+  }
+}
